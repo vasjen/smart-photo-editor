@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Photo Editor — веб-приложение для обработки изображений с помощью OpenCV и ИИ">
+    <title>Smart Photo Editor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>⚡ Smart Photo Editor</h1>
+        <p>Базовые фильтры на клиенте · Умные операции на сервере</p>
+    </header>
+
+    <main class="app-container">
+        <div class="upload-zone" id="uploadZone">
+            <span class="upload-icon">📁</span>
+            <h3>Перетащите изображение сюда</h3>
+            <span>или нажмите, чтобы выбрать файл (JPG, PNG, WEBP)</span>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div class="canvas-wrapper" id="canvasWrapper" style="display:none;">
+            <div class="canvas-panel">
+                <div class="panel-label">Оригинал</div>
+                <canvas id="canvasOriginal"></canvas>
+            </div>
+            <div class="canvas-panel">
+                <div class="panel-label">Результат</div>
+                <canvas id="canvasResult"></canvas>
+                <div class="empty-state" id="emptyState">Выберите фильтр или операцию</div>
+            </div>
+        </div>
+
+        <div class="controls" id="controlsPanel" style="display:none;">
+            <div class="controls-group">
+                <h3>
+                    Базовые фильтры
+                    <span class="badge badge-client">Клиент · OpenCV.js</span>
+                </h3>
+                <div class="btn-row">
+                    <button class="btn btn-filter" id="btnGrayscale" disabled>🎨 Оттенки серого</button>
+                    <button class="btn btn-filter" id="btnInvert" disabled>🔄 Инверсия</button>
+                    <button class="btn btn-filter" id="btnBlur" disabled>💨 Размытие</button>
+                </div>
+            </div>
+
+            <div class="controls-group">
+                <h3>
+                    Умные операции
+                    <span class="badge badge-server">Сервер · Python/OpenCV</span>
+                </h3>
+                <div class="btn-row">
+                    <button class="btn btn-ai" id="btnFaces" disabled>👤 Найти лица</button>
+                    <button class="btn btn-ai" id="btnRemoveBg" disabled>✂️ Удалить фон</button>
+                    <button class="btn btn-ai" id="btnEdges" disabled>📐 Найти контуры</button>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button class="btn btn-reset" id="btnReset" disabled>↩️ Сброс</button>
+                <button class="btn btn-download" id="btnDownload" disabled>⬇️ Скачать результат</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="spinner-overlay" id="spinnerOverlay">
+        <div class="spinner"></div>
+        <p>Обработка на сервере…</p>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script async src="https://docs.opencv.org/4.9.0/opencv.js" onload="onOpenCvReady()"></script>
+    <script src="/static/app.js"></script>
+
+</body>
+</html>
